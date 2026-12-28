@@ -1,7 +1,7 @@
 import { Offcanvas } from 'bootstrap';
-import { createIcons, LayoutDashboard, Briefcase, Users, Tags, ShieldCheck, Percent, Menu, Send, Clock, CircleCheck, CircleX, RefreshCw, FilePen, FilePlus, Search, MapPin, ExternalLink, Keyboard, Smartphone, MonitorCheck, ClipboardList, Languages, PenTool, ListChecks, Banknote, ClipboardCheck, CreditCard, Wallet, Gavel } from 'lucide';
+import { createIcons, CirclePlus, UserCog, LogOut, LayoutDashboard, Briefcase, Users, Tags, ShieldCheck, Percent, Menu, Send, Clock, CircleCheck, CircleX, RefreshCw, FilePen, FilePlus, Search, MapPin, ExternalLink, Keyboard, Smartphone, MonitorCheck, ClipboardList, Languages, PenTool, ListChecks, Banknote, ClipboardCheck, CreditCard, Wallet, Gavel } from 'lucide';
 
-const icons = { LayoutDashboard, Briefcase, Users, Tags, ShieldCheck, Percent, Menu, Send, Clock, CircleCheck, CircleX, RefreshCw, FilePen, FilePlus, Search, MapPin, ExternalLink, Keyboard, Smartphone, MonitorCheck, ClipboardList, Languages, PenTool, ListChecks, Banknote, ClipboardCheck, CreditCard, Wallet, Gavel };
+const icons = { CirclePlus, UserCog, LogOut, LayoutDashboard, Briefcase, Users, Tags, ShieldCheck, Percent, Menu, Send, Clock, CircleCheck, CircleX, RefreshCw, FilePen, FilePlus, Search, MapPin, ExternalLink, Keyboard, Smartphone, MonitorCheck, ClipboardList, Languages, PenTool, ListChecks, Banknote, ClipboardCheck, CreditCard, Wallet, Gavel };
 createIcons({ icons });
 
 document.querySelectorAll('form[data-confirm]').forEach((form) => {

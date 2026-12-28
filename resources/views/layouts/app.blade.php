@@ -1,25 +1,37 @@
 @extends('layouts.base')
 
 @php
-    // [route, label, icon, visible]
+    $u = auth()->user();
+    // section => [url, active, label, icon, visible]
+    $item = fn ($route, $label, $icon, $visible = true) => [route($route), request()->routeIs($route), $label, $icon, $visible];
     $menu = [
-        ['home', 'Dashboard', 'layout-dashboard', true],
-        ['jobs.browse', 'Browse jobs', 'search', auth()->user()->can('jobs.claim')],
-        ['work.index', 'My work', 'list-checks', auth()->user()->can('submissions.create')],
-        ['withdrawals.index', 'Withdraw', 'banknote', auth()->user()->can('withdrawals.request')],
-        ['client.jobs.index', 'My jobs', 'briefcase', auth()->user()->can('jobs.create')],
-        ['client.review.index', 'Review work', 'clipboard-check', auth()->user()->can('submissions.review')],
-        ['client.deposits.index', 'Deposit', 'credit-card', auth()->user()->can('deposits.create')],
-        ['wallet', 'Wallet history', 'wallet', ! auth()->user()->isStaff()],
-        ['admin.moderation', 'Job approval', 'clipboard-check', auth()->user()->can('jobs.moderate')],
-        ['admin.deposits', 'Deposits', 'credit-card', auth()->user()->can('deposits.approve')],
-        ['admin.withdrawals', 'Withdrawals', 'banknote', auth()->user()->can('withdrawals.approve')],
-        ['admin.disputes', 'Disputes', 'gavel', auth()->user()->can('disputes.resolve')],
-        ['admin.users', 'Users', 'users', auth()->user()->can('users.view')],
-        ['admin.categories', 'Categories', 'tags', auth()->user()->can('categories.manage')],
-        ['admin.gateways', 'Payment accounts', 'wallet', auth()->user()->can('gateways.manage')],
-        ['admin.roles', 'Roles & permissions', 'shield-check', auth()->user()->can('roles.manage')],
-        ['admin.commission', 'Commission', 'percent', auth()->user()->can('commission.manage')],
+        'Main' => [
+            $item('home', 'Dashboard', 'layout-dashboard'),
+            $item('wallet', 'Wallet history', 'wallet', ! $u->isStaff()),
+        ],
+        'Work' => [
+            $item('jobs.browse', 'Browse jobs', 'search', $u->can('jobs.claim')),
+            $item('work.index', 'My work', 'list-checks', $u->can('submissions.create')),
+            $item('withdrawals.index', 'Withdraw', 'banknote', $u->can('withdrawals.request')),
+        ],
+        'Hire' => [
+            $item('client.jobs.create', 'Post a job', 'circle-plus', $u->can('jobs.create')),
+            $item('client.jobs.index', 'My jobs', 'briefcase', $u->can('jobs.create')),
+            $item('client.review.index', 'Review work', 'clipboard-check', $u->can('submissions.review')),
+            $item('client.deposits.index', 'Deposit', 'credit-card', $u->can('deposits.create')),
+        ],
+        'Manage' => [
+            $item('admin.moderation', 'Job approval', 'clipboard-check', $u->can('jobs.moderate')),
+            $item('admin.deposits', 'Deposits', 'credit-card', $u->can('deposits.approve')),
+            $item('admin.withdrawals', 'Withdrawals', 'banknote', $u->can('withdrawals.approve')),
+            $item('admin.disputes', 'Disputes', 'gavel', $u->can('disputes.resolve')),
+            $item('admin.users', 'Users', 'users', $u->can('users.view')),
+            $item('admin.categories', 'Categories', 'tags', $u->can('categories.manage')),
+            $item('admin.gateways', 'Payment accounts', 'wallet', $u->can('gateways.manage')),
+            $item('admin.roles', 'Roles & permissions', 'shield-check', $u->can('roles.manage')),
+            $item('admin.commission', 'Commission', 'percent', $u->can('commission.manage')),
+        ],
+        'Account' => [$item('account.edit', 'Profile & password', 'user-cog')],
     ];
 @endphp
 
@@ -32,19 +44,28 @@
             </a>
             <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close"></button>
         </div>
-        <nav class="nav flex-column gap-1 px-2">
-            @foreach ($menu as [$route, $label, $icon, $visible])
-                @if ($visible)
-                    <a class="nav-link {{ request()->routeIs($route) ? 'active' : '' }}" href="{{ route($route) }}">
-                        <i data-lucide="{{ $icon }}"></i>{{ $label }}
-                    </a>
+        <nav class="nav flex-column gap-1 px-2 pb-3">
+            @foreach ($menu as $section => $items)
+                @if (collect($items)->contains(fn ($i) => $i[4]))
+                    <div class="nav-section">{{ $section }}</div>
+                    @foreach ($items as [$url, $active, $label, $icon, $visible])
+                        @if ($visible)
+                            <a class="nav-link {{ $active ? 'active' : '' }}" href="{{ $url }}" @if ($active) aria-current="page" @endif>
+                                <i data-lucide="{{ $icon }}"></i>{{ $label }}
+                            </a>
+                        @endif
+                    @endforeach
                 @endif
             @endforeach
+            <form method="POST" action="{{ route('logout') }}" class="mt-3">
+                @csrf
+                <button class="nav-link w-100 border-0 bg-transparent"><i data-lucide="log-out"></i>Log out</button>
+            </form>
         </nav>
     </aside>
 
     <div class="flex-grow-1 min-w-0">
-        <header class="bg-white border-bottom px-3 px-lg-4 py-2 d-flex align-items-center gap-3">
+        <header class="topbar px-3 px-lg-4 py-2 d-flex align-items-center gap-3">
             <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open menu">
                 <i data-lucide="menu"></i>
             </button>

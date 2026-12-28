@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -48,6 +49,10 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('verified')->prefix('panel')->group(function () {
         Route::get('/', [PanelController::class, 'index'])->name('home');
+        Route::get('account', [AccountController::class, 'edit'])->name('account.edit');
+        Route::put('account', [AccountController::class, 'update'])->name('account.update');
+        Route::put('account/password', [AccountController::class, 'password'])->middleware('throttle:sensitive')->name('account.password');
+
         Route::post('role', [PanelController::class, 'addRole'])->name('account.role');
 
         Route::get('wallet', WalletController::class)->name('wallet');

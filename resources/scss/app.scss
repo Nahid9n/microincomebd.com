@@ -146,3 +146,38 @@ $brand-gradient: linear-gradient(135deg, #3b5bfd, #7c3aed);
 .fact-reward { background: #e7f7ef; strong { color: #0f7a4a; } }
 .instructions { background: $body-bg; white-space: pre-line; overflow-wrap: anywhere; }
 .drawer-actions { position: sticky; bottom: -1rem; padding: .75rem 0 1rem; background: #fff; }
+
+// Glass theme
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(45rem 35rem at 8% 10%, rgba(#22d3ee, .22), transparent 70%),
+        radial-gradient(50rem 40rem at 95% 15%, rgba(#8b5cf6, .24), transparent 70%),
+        radial-gradient(45rem 35rem at 60% 100%, rgba(#3b5bfd, .18), transparent 70%),
+        #eef1fb fixed;
+}
+%glass {
+    background-color: rgba(#fff, .62);
+    border: 1px solid rgba(#fff, .75);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+}
+// No blur on repeated rows: it is slow on cheap phones.
+.card, .mode-switch, .count-pill, .job-card { background-color: rgba(#fff, .64); border-color: rgba(#fff, .8); }
+.card { --bs-card-bg: rgba(255, 255, 255, .64); --bs-card-cap-bg: transparent; box-shadow: 0 10px 30px rgba($dark, .08); }
+.card .table { --bs-table-bg: transparent; }
+.auth-card .card { @extend %glass; }
+.topbar { @extend %glass; position: sticky; top: 0; z-index: 1020; margin: .75rem .75rem 0; border-radius: 1rem; }
+.sidebar {
+    --bs-offcanvas-bg: rgba(16, 26, 58, .9);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    @include media-breakpoint-up(lg) {
+        position: sticky; top: .75rem; align-self: flex-start;
+        height: calc(100vh - 1.5rem); margin: .75rem 0 .75rem .75rem; overflow-y: auto;
+        border: 1px solid rgba(#fff, .14); border-radius: 1.25rem;
+        background: rgba($dark, .88) !important;
+    }
+    > nav { flex-wrap: nowrap; overflow-y: auto; }
+}
+.nav-section { padding: .9rem 1rem .2rem; font-size: .75rem; color: rgba(#fff, .5); }
