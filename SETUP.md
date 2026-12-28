@@ -1,12 +1,42 @@
 # MicroIncomeBD setup (Laravel 12)
 
-Needs PHP 8.3+, Composer, Node 20.19+ and MySQL 8.0.16+. Start from a **new, empty folder**: files from
+## Updating a project that already runs
+
+Back up the database, unzip over the project folder (overwrite), then:
+
+```bash
+php artisan migrate
+npm install && npm run build
+php artisan optimize:clear
+php artisan serve
+```
+
+Do not use `migrate:fresh` here: it erases your data. In a second terminal keep this running, so that
+claims expire, reviews auto-approve and pending earnings are released:
+
+```bash
+php artisan schedule:work
+```
+
+On a live server use a cron entry instead: `* * * * * php /path/artisan schedule:run`.
+
+First money cycle:
+
+1. Admin: **Payment accounts**, write your bKash/Nagad number.
+2. Client: **Deposit**, send the amount and transaction ID. Admin: **Deposits**, approve.
+3. Client: **My jobs**, create or edit a job (BDT, at least one proof), press **Publish**. Admin: **Job approval**.
+4. Worker: **Browse jobs**, take it, send proof under **My work**. Client: **Review work**, approve.
+5. The reward stays pending for 3 days, then the worker can **Withdraw**. Admin: **Withdrawals**, send the money, mark paid.
+
+## New installation
+
+Needs PHP 8.2+, Composer, Node 20.19+ and MySQL 8.0.16+. Start from a **new, empty folder**: files from
 earlier zips have been removed and must not be left over.
 
 ```bash
-composer create-project laravel/laravel:^12.0 microincomebd
+composer create-project "laravel/laravel:^12.0" microincomebd
 cd microincomebd
-composer require spatie/laravel-permission:^8.0
+composer require "spatie/laravel-permission:^6.0"
 php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider"
 ```
 

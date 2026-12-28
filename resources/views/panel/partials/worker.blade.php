@@ -9,7 +9,7 @@
         <div class="col-6 col-lg-2"><div class="opacity-75 small">Pending</div><div class="fs-5 fw-bold">{{ $money($pending) }}</div></div>
         <div class="col-6 col-lg-2"><div class="opacity-75 small">Total earned</div><div class="fs-5 fw-bold">{{ $money($earned) }}</div></div>
         <div class="col-lg-3 text-lg-end">
-            <button class="btn btn-light" disabled><i data-lucide="send"></i> Withdraw (soon)</button>
+            <a class="btn btn-light" href="{{ route('withdrawals.index') }}"><i data-lucide="send"></i> Withdraw</a>
         </div>
     </div>
 </section>
