@@ -6,7 +6,7 @@
     <h1 class="h3 fw-bold mb-0">My jobs</h1>
     <a class="btn btn-primary" href="{{ route('client.jobs.create') }}">New job</a>
 </div>
-<p class="text-secondary">Jobs are saved as drafts. Publishing opens when wallet deposits are added.</p>
+<p class="text-secondary">Save a draft, then press Publish. The total is taken from your wallet and the job goes live after admin approval.</p>
 
 <div class="card rounded-4">
     <div class="table-responsive">
@@ -15,18 +15,27 @@
             <tbody>
                 @forelse ($jobs as $job)
                     <tr>
-                        <td><div class="fw-semibold">{{ $job->title }}</div><small class="text-secondary">{{ $job->category->name }}</small></td>
+                        <td><div class="fw-semibold">{{ $job->title }}</div><small class="text-secondary">{{ $job->category->name }}</small>
+                            @if ($job->review_note)<div class="small text-danger">Not approved: {{ $job->review_note }}</div>@endif</td>
                         <td>{{ \App\Support\Money::format($job->reward_minor, $job->currency_code) }}</td>
-                        <td>{{ $job->slots_total }}</td>
+                        <td>{{ $job->slots_taken }} / {{ $job->slots_total }}</td>
                         <td>{{ \App\Support\Money::format(($job->reward_minor + \App\Support\Money::feeFor($job->reward_minor, $bps)) * $job->slots_total, $job->currency_code) }}</td>
                         <td><span class="badge text-bg-secondary">{{ $job->status->value }}</span></td>
                         <td class="text-end text-nowrap">
+                            @foreach (['draft' => ['publish'], 'pending_review' => ['cancel'], 'active' => ['pause', 'cancel'], 'paused' => ['resume', 'cancel']][$job->status->value] ?? [] as $action)
+                                <form class="d-inline" method="POST" action="{{ route('client.jobs.action', [$job, $action]) }}" data-confirm="{{ ucfirst($action) }} this job?">
+                                    @csrf
+                                    <button class="btn btn-sm {{ $action === 'publish' ? 'btn-primary' : 'btn-outline-secondary' }}">{{ ucfirst($action) }}</button>
+                                </form>
+                            @endforeach
                             @can('update', $job)
                                 <a class="btn btn-sm btn-outline-secondary" href="{{ route('client.jobs.edit', $job) }}">Edit</a>
+                                @can('delete', $job)
                                 <form class="d-inline" method="POST" action="{{ route('client.jobs.destroy', $job) }}" data-confirm="Delete this draft?">
                                     @csrf @method('DELETE')
                                     <button class="btn btn-sm btn-outline-danger">Delete</button>
                                 </form>
+                                @endcan
                             @endcan
                         </td>
                     </tr>

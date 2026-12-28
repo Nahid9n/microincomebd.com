@@ -36,6 +36,9 @@
 </ol>
 
 <div class="drawer-actions d-flex gap-2">
-    <button class="btn btn-primary flex-grow-1" disabled><i data-lucide="send"></i> Submit work (soon)</button>
+    <form class="flex-grow-1" method="POST" action="{{ route('jobs.claim', $job) }}">
+        @csrf
+        <button class="btn btn-primary w-100"><i data-lucide="send"></i> Take this job</button>
+    </form>
     <a class="btn btn-outline-secondary" href="{{ route('jobs.show', $job) }}"><i data-lucide="external-link"></i> Full page</a>
 </div>

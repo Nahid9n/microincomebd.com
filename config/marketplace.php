@@ -8,6 +8,9 @@ return [
         'password' => env('ADMIN_PASSWORD'),
     ],
 
+    // minor units: BDT 100, USD 2, EUR 2
+    'min_withdrawal' => ['BDT' => 10000, 'USD' => 200, 'EUR' => 200],
+
     // Marketplace roles only get "marketplace" permissions; staff roles only get "admin" ones.
     'permissions' => [
         'marketplace' => ['jobs.claim', 'submissions.create', 'withdrawals.request', 'jobs.create',

@@ -15,6 +15,6 @@ class MicroJobPolicy
 
     public function delete(User $user, MicroJob $job): bool
     {
-        return $this->update($user, $job);
+        return $this->update($user, $job) && ! $job->escrow()->exists();
     }
 }

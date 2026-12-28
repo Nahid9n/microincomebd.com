@@ -2,6 +2,7 @@
 
 namespace App\Services\Jobs;
 
+use App\Exceptions\BusinessRuleException;
 use App\Models\Currency;
 use App\Models\MicroJob;
 use App\Models\User;
@@ -16,6 +17,11 @@ class JobDraftService
     {
         return DB::transaction(function () use ($client, $data, $job) {
             $job ??= new MicroJob(['client_id' => $client->id]);
+            // The escrow account of an earlier publish is tied to its currency.
+            if ($job->exists && $job->currency_code !== $data['currency_code'] && $job->escrow()->exists()) {
+                throw new BusinessRuleException('The currency cannot change after a job was published once.');
+            }
+
             $exponent = Currency::where('code', $data['currency_code'])->value('exponent');
 
             $job->fill([

@@ -12,7 +12,7 @@
             @can('jobs.create')
                 <a class="btn btn-light" href="{{ route('client.jobs.create') }}"><i data-lucide="file-plus"></i> Post a job</a>
             @endcan
-            <button class="btn btn-outline-light" disabled>Deposit (soon)</button>
+            <a class="btn btn-outline-light" href="{{ route('client.deposits.index') }}">Deposit</a>
         </div>
     </div>
 </section>
