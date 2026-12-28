@@ -1,0 +1,148 @@
+// Theme variables must come before Bootstrap.
+$primary: #4f46e5;
+$secondary: #64748b;
+$dark: #101a3a;
+$body-color: #101a3a;
+$body-bg: #f5f7fb;
+$border-color: #d9dfec;
+$card-bg: #fff;
+$input-bg: #fff;
+$border-radius: .65rem;
+$border-radius-lg: 1.1rem;
+$font-family-sans-serif: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+$btn-font-weight: 600;
+$btn-padding-y: .6rem;
+$input-padding-y: .65rem;
+
+@import "bootstrap/scss/bootstrap";
+
+$brand-gradient: linear-gradient(135deg, #3b5bfd, #7c3aed);
+
+.btn-primary {
+    background-image: $brand-gradient;
+    border: 0;
+}
+
+.brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: .7rem;
+    background: $brand-gradient;
+    color: #fff;
+    font-weight: 800;
+}
+
+.card {
+    border: 1px solid $border-color;
+    box-shadow: 0 12px 32px rgba($dark, .07);
+}
+
+.auth-shell {
+    min-height: 100vh;
+    background:
+        radial-gradient(60rem 30rem at 0% 0%, rgba(#3b5bfd, .12), transparent),
+        radial-gradient(50rem 30rem at 100% 100%, rgba(#7c3aed, .12), transparent);
+}
+
+.auth-card { max-width: 30rem; }
+
+.role-option { text-align: left; }
+.btn-check:checked + .role-option { box-shadow: 0 0 0 .2rem rgba($primary, .25); background: rgba($primary, .08); color: $dark; border-color: $primary; }
+
+.min-w-0 { min-width: 0; }
+
+.sidebar {
+    --bs-offcanvas-width: 16rem;
+    --bs-offcanvas-bg: #{$dark};
+    color: #fff;
+
+    @include media-breakpoint-up(lg) {
+        width: 16rem;
+        flex-shrink: 0;
+        display: block;
+        background: $dark !important;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: .65rem;
+        border-radius: $border-radius;
+        color: rgba(#fff, .72);
+
+        &:hover { color: #fff; background: rgba(#fff, .08); }
+        &.active { color: #fff; background: $brand-gradient; }
+    }
+}
+
+[data-lucide], .lucide { width: 1.15rem; height: 1.15rem; }
+
+.wallet-hero {
+    color: #fff;
+    background:
+        radial-gradient(20rem 14rem at 90% 0%, rgba(#22d3ee, .35), transparent),
+        linear-gradient(120deg, $dark, #3730a3 55%, #6d28d9);
+}
+
+.stat-icon, .rank {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+.stat-icon { width: 2.75rem; height: 2.75rem; border-radius: .9rem; }
+.rank { width: 1.75rem; height: 1.75rem; border-radius: 50%; background: $body-bg; font-weight: 700; font-size: .85rem; }
+.rank-1 { background: #fde68a; }
+.rank-2 { background: #e2e8f0; }
+.rank-3 { background: #fed7aa; }
+
+.mode-switch { padding: .25rem; background: #fff; border: 1px solid $border-color; border-radius: .8rem; }
+
+.eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: $primary; }
+.count-pill { padding: .45rem .9rem; background: #fff; border: 1px solid $border-color; border-radius: 2rem; }
+
+.job-icon, .avatar { display: inline-grid; place-items: center; flex-shrink: 0; font-weight: 700; }
+.job-icon { width: 2.9rem; height: 2.9rem; border-radius: .9rem; background: rgba($primary, .1); color: $primary; }
+.avatar { width: 2.1rem; height: 2.1rem; border-radius: 50%; background: $brand-gradient; color: #fff; }
+
+.job-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: .75rem 1rem;
+    align-items: center;
+    padding: 1rem 1.15rem;
+    margin-bottom: .65rem;
+    background: #fff;
+    border: 1px solid $border-color;
+    border-radius: 1rem;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+
+    &:hover, &:focus-visible { border-color: rgba($primary, .55); box-shadow: 0 10px 28px rgba($primary, .13); transform: translateY(-1px); color: inherit; }
+    > span { min-width: 0; }
+}
+.job-title { display: block; font-weight: 700; overflow-wrap: anywhere; }
+.job-meta { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .82rem; color: $secondary;
+    > span { display: inline-flex; align-items: center; gap: .25rem; } }
+.job-client, .job-progress { display: none !important; }
+.job-progress .progress { display: flex; height: .4rem; }
+.job-reward { grid-column: 2 / -1; justify-self: start; padding: .35rem .8rem; border-radius: 2rem; background: #e7f7ef; color: #0f7a4a; font-weight: 800; white-space: nowrap; }
+
+@include media-breakpoint-up(md) {
+    .job-reward { grid-column: auto; justify-self: end; }
+}
+@include media-breakpoint-up(xl) {
+    .job-card { grid-template-columns: auto minmax(0, 1fr) 9rem 11rem 8.5rem; }
+    .job-client { display: flex !important; align-items: center; gap: .5rem; }
+    .job-progress { display: block !important; }
+}
+
+.job-drawer { --bs-offcanvas-width: min(34rem, 100vw); --bs-offcanvas-bg: #fff; }
+.fact { padding: .75rem .9rem; border-radius: .8rem; background: $body-bg;
+    small { display: block; color: $secondary; }
+    strong { font-size: 1.15rem; } }
+.fact-reward { background: #e7f7ef; strong { color: #0f7a4a; } }
+.instructions { background: $body-bg; white-space: pre-line; overflow-wrap: anywhere; }
+.drawer-actions { position: sticky; bottom: -1rem; padding: .75rem 0 1rem; background: #fff; }
